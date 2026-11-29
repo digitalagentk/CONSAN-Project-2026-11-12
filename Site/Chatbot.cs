@@ -103,13 +103,15 @@ namespace ConsanWebApp
             }
         }
 
-        public static void SaveChatbotSettings(ChatbotSettings s)
+        // Returns false (and keeps the previous settings) when the file could not be written.
+        public static bool SaveChatbotSettings(ChatbotSettings s)
         {
             lock (ChatbotLock)
             {
                 s.UpdatedAt = DateTime.UtcNow.ToString("o");
+                if (!Persist(ChatbotPath, s)) return false;
                 _chatbot = s;
-                Persist(ChatbotPath, _chatbot);
+                return true;
             }
         }
     }
@@ -458,9 +460,10 @@ namespace ConsanWebApp
                 });
             });
 
+            // Managers edit the assistant as well as admins.
             app.MapPut("/api/admin/chatbot", async (HttpContext ctx) =>
             {
-                if (!AuthExtensions.IsAdminOrLegacy(ctx)) return Results.Json(new { message = "unauthorized" }, statusCode: 401);
+                if (!AuthExtensions.IsDashboardUser(ctx)) return Results.Json(new { message = "unauthorized" }, statusCode: 401);
                 ChatbotSettings? s;
                 try { s = await JsonSerializer.DeserializeAsync<ChatbotSettings>(ctx.Request.Body, JsonIn); }
                 catch { s = null; }
@@ -468,10 +471,20 @@ namespace ConsanWebApp
                 s.Personality = Clip(s.Personality, MaxBoxChars);
                 s.Qa = Clip(s.Qa, MaxBoxChars);
                 s.Fallback = Clip(s.Fallback, MaxBoxChars);
-                Store.SaveChatbotSettings(s);
+                if (!Store.SaveChatbotSettings(s)) return Results.Json(new { message = "not saved" }, statusCode: 500);
                 return Results.Json(new { success = true });
             })
             .WithMetadata(new RequestSizeLimitAttribute(256 * 1024));
+
+            // Puts the three boxes back to the original text. Whether visitors see the assistant is left as it is.
+            app.MapPost("/api/admin/chatbot/reset", (HttpContext ctx) =>
+            {
+                if (!AuthExtensions.IsDashboardUser(ctx)) return Results.Json(new { message = "unauthorized" }, statusCode: 401);
+                var s = DefaultSettings();
+                s.Enabled = Store.GetChatbotSettings().Enabled;
+                if (!Store.SaveChatbotSettings(s)) return Results.Json(new { message = "not saved" }, statusCode: 500);
+                return Results.Json(new { success = true });
+            });
 
             // The full prompt as the model receives it, so the owner can check it.
             app.MapGet("/api/admin/chatbot/prompt", (HttpContext ctx) =>
@@ -850,7 +863,8 @@ namespace ConsanWebApp
                             <div class="cb-actions">
                                 <button class="small-btn primary" onclick="saveChatbot()">حفظ التعليمات</button>
                                 <button class="small-btn" onclick="showChatbotPrompt()">عرض التعليمات الكاملة كما يراها المساعد</button>
-                                <span id="cbSaveMsg" style="color:#9a9a9a"></span>
+                                <button class="small-btn danger" onclick="resetChatbot()">استعادة التعليمات الافتراضية</button>
+                                <span id="cbSaveMsg" role="status" style="color:#9a9a9a"></span>
                             </div>
                             <pre class="cb-prompt" id="cbPrompt" hidden></pre>
                         </div>
@@ -961,9 +975,19 @@ namespace ConsanWebApp
                             enabled: document.getElementById('cbEnabled').checked
                         })
                     }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); }).then(function (res) {
-                        msg.textContent = res.ok ? 'تم الحفظ. يستخدم المساعد التعليمات الجديدة من الرسالة التالية.' : (res.d && res.d.message === 'unauthorized' ? 'الحفظ متاح لحساب Admin فقط.' : 'تعذّر الحفظ.');
+                        msg.textContent = res.ok ? 'تم الحفظ. يستخدم المساعد التعليمات الجديدة من الرسالة التالية.' : (res.d && res.d.message === 'unauthorized' ? 'انتهت الجلسة. سجّل الدخول مرة أخرى ثم احفظ.' : 'تعذّر الحفظ.');
                         if (res.ok) { loadChatbot(); if (!document.getElementById('cbPrompt').hidden) showChatbotPrompt(); }
                     }).catch(function () { msg.textContent = 'تعذّر الحفظ.'; });
+                }
+
+                function resetChatbot() {
+                    if (!confirm('هل أنت متأكد من استعادة التعليمات الافتراضية؟\n\nسيُستبدل النص الحالي في المربعات الثلاثة (الشخصية، الأسئلة والأجوبة، عند عدم معرفة الجواب) بالنص الأصلي، ويُطبَّق فوراً على الموقع. لا يمكن التراجع عن ذلك.')) return;
+                    var msg = document.getElementById('cbSaveMsg');
+                    msg.textContent = 'جارٍ الاستعادة…';
+                    fetch('/api/admin/chatbot/reset', { method: 'POST' }).then(function (r) {
+                        msg.textContent = r.ok ? 'تمت استعادة التعليمات الافتراضية.' : (r.status === 401 ? 'انتهت الجلسة. سجّل الدخول مرة أخرى.' : 'تعذّرت الاستعادة.');
+                        if (r.ok) { loadChatbot(); if (!document.getElementById('cbPrompt').hidden) showChatbotPrompt(); }
+                    }).catch(function () { msg.textContent = 'تعذّرت الاستعادة.'; });
                 }
 
                 function showChatbotPrompt() {

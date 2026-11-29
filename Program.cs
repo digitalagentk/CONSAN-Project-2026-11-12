@@ -869,8 +869,9 @@ namespace ConsanWebApp
 
         // Writes a data file safely: write a temporary file, keep the previous version as
         // <file>.bak, then swap the new one in. A crash mid-save can't leave a half-written file.
+        // Returns false when the file could not be written.
         private static readonly object PersistLock = new object();
-        private static void Persist<T>(string path, T data)
+        private static bool Persist<T>(string path, T data)
         {
             lock (PersistLock)
             {
@@ -880,11 +881,13 @@ namespace ConsanWebApp
                     File.WriteAllText(tmp, JsonSerializer.Serialize(data, FileJsonOptions));
                     if (File.Exists(path)) File.Copy(path, path + ".bak", true);
                     File.Move(tmp, path, true);
+                    return true;
                 }
                 catch (Exception ex)
                 {
                     Console.WriteLine("❌ Could not save " + path + ": " + ex.Message);
                     try { if (File.Exists(tmp)) File.Delete(tmp); } catch { }
+                    return false;
                 }
             }
         }
