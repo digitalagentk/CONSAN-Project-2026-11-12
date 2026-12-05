@@ -36,7 +36,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.DataProtection;
 using ConsanWebApp.Data;
 using ConsanWebApp.Models;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 
@@ -47,16 +46,6 @@ namespace ConsanWebApp
         static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
-            // ===== Connection String =====
-            var connectionString = System.Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
-                ?? ("Server=127.0.0.1,1433;Database=ConsanDb;User Id=sa;Password="
-                    + (System.Environment.GetEnvironmentVariable("MSSQL_SA_PASSWORD") ?? "")
-                    + ";TrustServerCertificate=True;MultipleActiveResultSets=true");
-
-                        // ===== DbContext =====
-            builder.Services.AddDbContext<AppDbContext>(options =>
-                options.UseSqlServer(connectionString));
 
             // ===== Authentication (Cookie) + Authorization =====
             builder.Services.AddAuthentication("ConsanAuth")
@@ -94,60 +83,15 @@ namespace ConsanWebApp
 
             var app = builder.Build();
 
-            // ===== Auto-migrate (with dedicated admin connection for DDL) =====
-            using (var scope = app.Services.CreateScope())
-            {
-                try
-                {
-                    // استخدام connection منفصل بصلاحيات sa للـ migrations فقط
-                    var migrationConnStr = System.Environment.GetEnvironmentVariable("ConnectionStrings__MigrationConnection");
-                    
-                    if (!string.IsNullOrWhiteSpace(migrationConnStr))
-                    {
-                        var optionsBuilder = new Microsoft.EntityFrameworkCore.DbContextOptionsBuilder<AppDbContext>();
-                        optionsBuilder.UseSqlServer(migrationConnStr);
-                        using (var migrationDb = new AppDbContext(optionsBuilder.Options))
-                        {
-                            migrationDb.Database.Migrate();
-                            Console.WriteLine("✅ Migrations applied with admin connection");
-                        }
-                    }
-                    else
-                    {
-                        // fallback: استخدام نفس connection (للتطوير المحلي)
-                        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-                        db.Database.Migrate();
-                        Console.WriteLine("⚠️ Migrations applied with app connection (dev mode)");
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"❌ Migration failed: {ex.Message}");
-                    Console.WriteLine($"   Stack: {ex.StackTrace}");
-                    // لا نتوقف — نحاول نكمل عشان الـ endpoints تشتغل حتى لو الـ DB فيها مشكلة
-                }
-            }
-
             string contentRoot = app.Environment.ContentRootPath;
             Directory.CreateDirectory(Path.Combine(contentRoot, "wwwroot"));
             Directory.CreateDirectory(Path.Combine(contentRoot, "wwwroot", "uploads"));
 
-            // ===== Seed Data على DB =====
-            try
-            {
-                using (var seedScope = app.Services.CreateScope())
-                {
-                    var db = seedScope.ServiceProvider.GetRequiredService<AppDbContext>();
-                    SeedData.Initialize(db);
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"⚠️ Seed failed: {ex.Message}");
-            }
-
             // ===== Store (fallback مؤقت — سيُحذف تدريجياً) =====
             Store.Initialize(contentRoot);
+
+            // ===== Admin/Manager accounts (data/accounts.json on the volume) =====
+            AccountStore.Initialize(Path.Combine(contentRoot, "data"));
 
             app.UseDefaultFiles();
             app.UseStaticFiles();
@@ -215,16 +159,16 @@ namespace ConsanWebApp
             // =========================================================
             // ====================  ACCOUNT AUTH (Admin/Manager)  ========
             // =========================================================
-            app.MapPost("/api/auth/login", async (HttpContext ctx, AppDbContext db) =>
+            app.MapPost("/api/auth/login", async (HttpContext ctx) =>
             {
                 var dto = await ReadJsonBody<LoginDto>(ctx);
                 if (dto == null || string.IsNullOrWhiteSpace(dto.Email) || string.IsNullOrWhiteSpace(dto.Password))
                     return Results.Json(new { success = false, message = "البريد وكلمة المرور مطلوبان" }, statusCode: 400);
 
-                if (!DbService.IsValidEmail(dto.Email))
+                if (!AccountStore.IsValidEmail(dto.Email))
                     return Results.Json(new { success = false, message = "صيغة البريد غير صحيحة" }, statusCode: 400);
 
-                var user = DbService.LoginByEmail(db, dto.Email, dto.Password);
+                var user = AccountStore.LoginByEmail(dto.Email, dto.Password);
                 if (user == null)
                     return Results.Json(new { success = false, message = "بيانات الدخول غير صحيحة" }, statusCode: 401);
 
@@ -334,16 +278,16 @@ namespace ConsanWebApp
             // =========================================================
 
             // عرض جميع الحسابات — Admin و Manager
-            app.MapGet("/api/admin/accounts", (HttpContext ctx, AppDbContext db) =>
+            app.MapGet("/api/admin/accounts", (HttpContext ctx) =>
             {
                 if (ctx.User?.Identity?.IsAuthenticated != true)
                     return Results.Json(new { message = "unauthorized" }, statusCode: 401);
 
-                return Results.Json(DbService.GetAccountsForList(db));
+                return Results.Json(AccountStore.GetAccountsForList());
             });
 
             // إنشاء حساب جديد — Admin فقط
-            app.MapPost("/api/admin/accounts", async (HttpContext ctx, AppDbContext db) =>
+            app.MapPost("/api/admin/accounts", async (HttpContext ctx) =>
             {
                 if (ctx.User?.IsInRole("Admin") != true)
                     return Results.Json(new { message = "غير مصرح — Admin فقط" }, statusCode: 403);
@@ -352,14 +296,14 @@ namespace ConsanWebApp
                 if (dto == null)
                     return Results.Json(new { message = "بيانات غير صالحة" }, statusCode: 400);
 
-                var (ok, error, created) = DbService.CreateAccount(db, dto);
+                var (ok, error, created) = AccountStore.CreateAccount(dto);
                 if (!ok) return Results.Json(new { message = error }, statusCode: 400);
 
                 return Results.Json(new { success = true, id = created.Id });
             });
 
             // تغيير كلمة مرور حساب — Admin فقط
-            app.MapPut("/api/admin/accounts/{id}/password", async (HttpContext ctx, AppDbContext db, int id) =>
+            app.MapPut("/api/admin/accounts/{id}/password", async (HttpContext ctx, int id) =>
             {
                 if (ctx.User?.IsInRole("Admin") != true)
                     return Results.Json(new { message = "غير مصرح — Admin فقط" }, statusCode: 403);
@@ -368,14 +312,14 @@ namespace ConsanWebApp
                 if (dto == null)
                     return Results.Json(new { message = "بيانات غير صالحة" }, statusCode: 400);
 
-                var (ok, error) = DbService.ChangeUserPassword(db, id, dto.NewPassword);
+                var (ok, error) = AccountStore.ChangeUserPassword(id, dto.NewPassword);
                 if (!ok) return Results.Json(new { message = error }, statusCode: 400);
 
                 return Results.Json(new { success = true });
             });
 
             // حذف حساب — Admin فقط (ولا يمكنه حذف نفسه)
-            app.MapDelete("/api/admin/accounts/{id}", (HttpContext ctx, AppDbContext db, int id) =>
+            app.MapDelete("/api/admin/accounts/{id}", (HttpContext ctx, int id) =>
             {
                 if (ctx.User?.IsInRole("Admin") != true)
                     return Results.Json(new { message = "غير مصرح — Admin فقط" }, statusCode: 403);
@@ -384,7 +328,7 @@ namespace ConsanWebApp
                 if (!int.TryParse(idClaim, out int currentUserId))
                     return Results.Json(new { message = "جلسة غير صالحة" }, statusCode: 401);
 
-                var (ok, error) = DbService.DeleteAccount(db, id, currentUserId);
+                var (ok, error) = AccountStore.DeleteAccount(id, currentUserId);
                 if (!ok) return Results.Json(new { message = error }, statusCode: 400);
 
                 return Results.Json(new { success = true });
