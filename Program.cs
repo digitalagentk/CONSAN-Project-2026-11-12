@@ -4243,7 +4243,7 @@ namespace ConsanWebApp
                             <div class="hero-actions">
                                 <label class="small-btn primary img-pick">
                                     + إضافة صور من الجهاز
-                                    <input type="file" id="heroAddInput" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden onchange="addHeroFiles(this)" />
+                                    <input type="file" id="heroAddInput" accept="image/*" multiple hidden onchange="addHeroFiles(this)" />
                                 </label>
                                 <button type="button" class="small-btn" onclick="addHeroUrl()">إضافة برابط</button>
                                 <span class="img-status" id="heroStatus"></span>
@@ -4395,7 +4395,7 @@ namespace ConsanWebApp
                                     <div class="img-field-ctrl">
                                         <label class="small-btn primary img-pick">
                                             اختيار صورة من الجهاز
-                                            <input type="file" id="albumImageUploadInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden onchange="uploadAlbumImage()" />
+                                            <input type="file" id="albumImageUploadInput" accept="image/*" hidden onchange="uploadAlbumImage()" />
                                         </label>
                                         <span class="img-status" id="albumUploadResult"></span>
                                         <input type="text" id="albumImageUrl" placeholder="أو الصق رابط صورة" oninput="showAlbumPreview()" />
@@ -4404,8 +4404,8 @@ namespace ConsanWebApp
                                 <textarea id="albumCaptionAr" placeholder="الوصف بالعربية"></textarea>
                                 <textarea id="albumCaptionEn" placeholder="Caption in English"></textarea>
                                 <textarea id="albumCaptionKu" placeholder="ناونیشان بە کوردی"></textarea>
-                                <textarea id="albumCaptionFa" placeholder="عنوان به فارسی"</textarea>
-                                <textarea id="albumCaptionTr" dir="ltr" placeholder="Türkçe açıklama"</textarea>
+                                <textarea id="albumCaptionFa" placeholder="عنوان به فارسی"></textarea>
+                                <textarea id="albumCaptionTr" dir="ltr" placeholder="Türkçe açıklama"></textarea>
                             </div>
                             <button class="small-btn primary" id="albumSubmitBtn" onclick="submitAlbumItem()">إضافة عنصر جديد</button>
                         </fieldset>
@@ -4470,15 +4470,15 @@ namespace ConsanWebApp
                             </div>
                             <label class="gal-drop" id="galDrop">
                                 اختر صوراً أو مقاطع فيديو (يمكن اختيار عدة ملفات) أو اسحبها إلى هنا
-                                <input type="file" id="galFiles" multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm,.mov,.m4v" />
+                                <input type="file" id="galFiles" multiple accept="image/*,video/mp4,video/quicktime,video/webm,.mov,.m4v" />
                                 <small id="galLimits">الصور حتى 12MB — الفيديو حتى 60MB (MP4 / MOV / WEBM) — الحد الأقصى 60 ملفاً</small>
                             </label>
                             <div class="gal-caps">
                                 <input type="text" id="galCapAr" placeholder="الوصف بالعربية (اختياري)" maxlength="300" />
                                 <input type="text" id="galCapEn" placeholder="Caption in English (optional)" maxlength="300" />
                                 <input type="text" id="galCapKu" placeholder="ناونیشان بە کوردی (ئارەزوومەندانە)" maxlength="300" />
-                                <input type="text" id="galCapFa" placeholder="عنوان به فارسی (اختیاری)" maxlength="300" /
-                                <input type="text" id="galCapTr" dir="ltr" placeholder="Türkçe açıklama (isteğe bağlı)" maxlength="300" /
+                                <input type="text" id="galCapFa" placeholder="عنوان به فارسی (اختیاری)" maxlength="300" />
+                                <input type="text" id="galCapTr" dir="ltr" placeholder="Türkçe açıklama (isteğe bağlı)" maxlength="300" />
                             </div>
                             <button class="small-btn primary" id="galUploadBtn" onclick="uploadGalleryFiles()">رفع إلى المعرض</button>
                             <div class="gal-progress" id="galProgress"></div>
@@ -4675,13 +4675,13 @@ namespace ConsanWebApp
                                 <input type="text" id="explorerTitleAr" placeholder="العنوان بالعربية" />
                                 <input type="text" id="explorerTitleEn" placeholder="Title in English" />
                                 <input type="text" id="explorerTitleKu" placeholder="ناونیشان بە کوردی" />
-                                <input type="text" id="explorerTitleFa" placeholder="عنوان به فارسی" /
-                                <input type="text" id="explorerTitleTr" dir="ltr" placeholder="Türkçe başlık" /
+                                <input type="text" id="explorerTitleFa" placeholder="عنوان به فارسی" />
+                                <input type="text" id="explorerTitleTr" dir="ltr" placeholder="Türkçe başlık" />
                                 <textarea id="explorerDescAr" placeholder="الوصف بالعربية"></textarea>
                                 <textarea id="explorerDescEn" placeholder="Description in English"></textarea>
                                 <textarea id="explorerDescKu" placeholder="وەسف بە کوردی"></textarea>
-                                <textarea id="explorerDescFa" placeholder="توضیح به فارسی"</textarea>
-                                <textarea id="explorerDescTr" dir="ltr" placeholder="Türkçe açıklama"</textarea>
+                                <textarea id="explorerDescFa" placeholder="توضیح به فارسی"></textarea>
+                                <textarea id="explorerDescTr" dir="ltr" placeholder="Türkçe açıklama"></textarea>
                                 <input type="text" id="explorerTags" placeholder="الوسوم (مفصولة بفاصلة) مثال: دقة عالية, تصنيع رقمي" />
                                 <input type="text" id="explorerLink" placeholder="الرابط (مثال: /guide)" value="/guide" />
                                 <input type="text" id="explorerSortOrder" placeholder="ترتيب العرض (رقم)" value="0" />
@@ -4724,13 +4724,13 @@ namespace ConsanWebApp
                                 <input type="text" id="guideTopicTitleAr" placeholder="العنوان بالعربية" />
                                 <input type="text" id="guideTopicTitleEn" placeholder="Title in English" />
                                 <input type="text" id="guideTopicTitleKu" placeholder="ناونیشان بە کوردی" />
-                                <input type="text" id="guideTopicTitleFa" placeholder="عنوان به فارسی" /
-                                <input type="text" id="guideTopicTitleTr" dir="ltr" placeholder="Türkçe başlık" /
+                                <input type="text" id="guideTopicTitleFa" placeholder="عنوان به فارسی" />
+                                <input type="text" id="guideTopicTitleTr" dir="ltr" placeholder="Türkçe başlık" />
                                 <textarea id="guideTopicBodyAr" placeholder="المحتوى بالعربية"></textarea>
                                 <textarea id="guideTopicBodyEn" placeholder="Body in English"></textarea>
                                 <textarea id="guideTopicBodyKu" placeholder="ناوەڕۆک بە کوردی"></textarea>
-                                <textarea id="guideTopicBodyFa" placeholder="متن به فارسی"</textarea>
-                                <textarea id="guideTopicBodyTr" dir="ltr" placeholder="Türkçe metin"</textarea>
+                                <textarea id="guideTopicBodyFa" placeholder="متن به فارسی"></textarea>
+                                <textarea id="guideTopicBodyTr" dir="ltr" placeholder="Türkçe metin"></textarea>
                             </div>
                             <button class="small-btn primary" id="guideTopicSubmitBtn" onclick="submitGuideTopic()">إضافة موضوع جديد</button>
                         </fieldset>
@@ -4757,18 +4757,18 @@ namespace ConsanWebApp
                                 <input type="text" id="guideEquipNameAr" placeholder="اسم المعدة بالعربية" />
                                 <input type="text" id="guideEquipNameEn" placeholder="Equipment name in English" />
                                 <input type="text" id="guideEquipNameKu" placeholder="ناوی ئامێر بە کوردی" />
-                                <input type="text" id="guideEquipNameFa" placeholder="نام دستگاه به فارسی" /
-                                <input type="text" id="guideEquipNameTr" dir="ltr" placeholder="Makine adı (Türkçe)" /
+                                <input type="text" id="guideEquipNameFa" placeholder="نام دستگاه به فارسی" />
+                                <input type="text" id="guideEquipNameTr" dir="ltr" placeholder="Makine adı (Türkçe)" />
                                 <input type="text" id="guideEquipSpecAr" placeholder="المواصفات (عربي)" />
                                 <input type="text" id="guideEquipSpecEn" placeholder="Specifications (English)" />
                                 <input type="text" id="guideEquipSpecKu" placeholder="تایبەتمەندی (کوردی)" />
-                                <input type="text" id="guideEquipSpecFa" placeholder="مشخصات (فارسی)" /
-                                <input type="text" id="guideEquipSpecTr" dir="ltr" placeholder="Özellikler (Türkçe)" /
+                                <input type="text" id="guideEquipSpecFa" placeholder="مشخصات (فارسی)" />
+                                <input type="text" id="guideEquipSpecTr" dir="ltr" placeholder="Özellikler (Türkçe)" />
                                 <input type="text" id="guideEquipUseAr" placeholder="الاستخدام (عربي)" />
                                 <input type="text" id="guideEquipUseEn" placeholder="Usage (English)" />
                                 <input type="text" id="guideEquipUseKu" placeholder="بەکارهێنان (کوردی)" />
-                                <input type="text" id="guideEquipUseFa" placeholder="کاربرد (فارسی)" /
-                                <input type="text" id="guideEquipUseTr" dir="ltr" placeholder="Kullanım (Türkçe)" /
+                                <input type="text" id="guideEquipUseFa" placeholder="کاربرد (فارسی)" />
+                                <input type="text" id="guideEquipUseTr" dir="ltr" placeholder="Kullanım (Türkçe)" />
                                 <input type="text" id="guideEquipSortOrder" placeholder="ترتيب العرض (رقم)" value="0" />
                             </div>
                             <button class="small-btn primary" id="guideEquipSubmitBtn" onclick="submitGuideEquip()">إضافة معدة جديدة</button>
@@ -5741,19 +5741,11 @@ namespace ConsanWebApp
                 function uploadExplorerImage() {
                     var input = document.getElementById('explorerImageUploadInput');
                     if (!input.files || !input.files[0]) { alert('اختر صورة أولاً'); return; }
-                    var formData = new FormData();
-                    formData.append('file', input.files[0]);
                     document.getElementById('explorerUploadResult').textContent = 'جاري الرفع...';
-                    fetch('/api/admin/upload-image', { method: 'POST', body: formData })
-                    .then(function(r) { return r.json().then(function(data) { return { ok: r.ok, data: data }; }); })
-                    .then(function(res) {
-                        if (res.ok) {
-                            document.getElementById('explorerUploadResult').textContent = 'تم الرفع: ' + res.data.url;
-                            document.getElementById('explorerImageUrl').value = res.data.url;
-                        } else {
-                            document.getElementById('explorerUploadResult').textContent = res.data.message || 'فشل الرفع';
-                        }
-                    }).catch(function() { document.getElementById('explorerUploadResult').textContent = 'فشل الرفع'; });
+                    uploadSiteImage(input.files[0]).then(function(url) {
+                        document.getElementById('explorerUploadResult').textContent = 'تم الرفع: ' + url;
+                        document.getElementById('explorerImageUrl').value = url;
+                    }, function(msg) { document.getElementById('explorerUploadResult').textContent = msg || 'فشل الرفع'; });
                 }
 
                 // ---- Guide content (admin) ----
@@ -5971,10 +5963,47 @@ namespace ConsanWebApp
                     }).then(function(r) { return r.json(); }).then(function() { loadGuideContentAdmin(); });
                 }
 
+                // ---- Shared: make any photo uploadable before it is sent ----
+                // Phone photos are often HEIC (iPhone) or bigger than 12 MB. Any picture the browser
+                // can open is redrawn as a JPEG of at most 2560px, which the server accepts and which
+                // keeps storage and page loads small. Small JPG/PNG/WEBP/GIF files are sent unchanged.
+                var IMG_MAX_SIDE = 2560, IMG_KEEP_BYTES = 2.5 * 1024 * 1024;
+                function prepareImage(file) {
+                    var okType = /^image\/(jpeg|png|webp|gif)$/.test(file.type);
+                    var okName = /\.(jpe?g|png|webp|gif)$/i.test(file.name || '');
+                    if (okType && okName && (file.size <= IMG_KEEP_BYTES || file.type === 'image/gif')) return Promise.resolve(file);
+                    return new Promise(function(resolve, reject) {
+                        var url = URL.createObjectURL(file);
+                        var img = new Image();
+                        img.onload = function() {
+                            var w = img.naturalWidth, h = img.naturalHeight;
+                            var k = Math.min(1, IMG_MAX_SIDE / Math.max(w, h));
+                            var c = document.createElement('canvas');
+                            c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+                            var g = c.getContext('2d');
+                            g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+                            g.drawImage(img, 0, 0, c.width, c.height);
+                            URL.revokeObjectURL(url);
+                            c.toBlob(function(b) {
+                                if (!b) { reject('تعذّر تجهيز الصورة'); return; }
+                                var base = (file.name || 'photo').replace(/\.[^.]*$/, '') || 'photo';
+                                resolve(new File([b], base + '.jpg', { type: 'image/jpeg' }));
+                            }, 'image/jpeg', 0.85);
+                        };
+                        img.onerror = function() {
+                            URL.revokeObjectURL(url);
+                            reject('تعذّر فتح هذه الصورة في المتصفح (ربما بصيغة HEIC). جرّب من متصفح Safari أو حوّلها إلى JPG');
+                        };
+                        img.src = url;
+                    });
+                }
+
                 // ---- Shared: upload one image from this computer, resolves with its URL ----
                 function uploadSiteImage(file) {
+                    return prepareImage(file).then(function(f) { return sendSiteImage(f); });
+                }
+                function sendSiteImage(file) {
                     return new Promise(function(resolve, reject) {
-                        if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) { reject('نوع الملف غير مدعوم. الصور المسموحة: JPG, PNG, WEBP, GIF'); return; }
                         if (file.size > 12 * 1024 * 1024) { reject('الصورة أكبر من 12 MB'); return; }
                         var fd = new FormData();
                         fd.append('file', file);
@@ -6009,7 +6038,7 @@ namespace ConsanWebApp
                             '<div class="hero-card-actions">' +
                                 '<button type="button" class="small-btn" title="تقديم" onclick="moveHero(' + i + ',-1)"' + (i === 0 ? ' disabled' : '') + '>→</button>' +
                                 '<button type="button" class="small-btn" title="تأخير" onclick="moveHero(' + i + ',1)"' + (i === heroList.length - 1 ? ' disabled' : '') + '>←</button>' +
-                                '<label class="small-btn img-pick" title="استبدال بصورة من الجهاز">استبدال<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden onchange="replaceHero(' + i + ', this)" /></label>' +
+                                '<label class="small-btn img-pick" title="استبدال بصورة من الجهاز">استبدال<input type="file" accept="image/*" hidden onchange="replaceHero(' + i + ', this)" /></label>' +
                                 '<button type="button" class="small-btn danger" onclick="removeHero(' + i + ')">حذف</button>' +
                             '</div></div>';
                     }).join('');
@@ -6236,6 +6265,10 @@ namespace ConsanWebApp
                         progress.appendChild(row);
                         if (i >= room) { row.lastChild.textContent = 'تم تجاوز الحد الأقصى (' + galleryState.max + ')'; row.lastChild.className = 'err'; continue; }
                         var isVideo = /^video\//.test(f.type) || /\.(mov|mp4|m4v|webm)$/i.test(f.name);
+                        if (!isVideo) {
+                            try { f = await prepareImage(f); }
+                            catch (msg) { row.lastChild.textContent = msg; row.lastChild.className = 'err'; continue; }
+                        }
                         var limit = (isVideo ? galleryState.maxVideoMb : galleryState.maxImageMb) * 1048576;
                         if (f.size > limit) { row.lastChild.textContent = 'الحجم أكبر من ' + (limit / 1048576) + 'MB'; row.lastChild.className = 'err'; continue; }
                         var res = await uploadOneGalleryFile(f, row);
