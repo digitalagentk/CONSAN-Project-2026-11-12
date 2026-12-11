@@ -504,13 +504,13 @@ namespace ConsanWebApp
             // =========================================================
             app.MapGet("/api/admin/explorer-cards", (HttpContext ctx) =>
             {
-                if (!AuthExtensions.IsAdminOrLegacy(ctx)) return Results.Json(new { message = "unauthorized" }, statusCode: 401);
+                if (!AuthExtensions.IsDashboardUser(ctx)) return Results.Json(new { message = "unauthorized" }, statusCode: 401);
                 return Results.Json(Store.GetExplorerCards());
             });
 
             app.MapPost("/api/admin/explorer-cards", async (HttpContext ctx) =>
             {
-                if (!AuthExtensions.IsAdminOrLegacy(ctx)) return Results.Json(new { message = "unauthorized" }, statusCode: 401);
+                if (!AuthExtensions.IsDashboardUser(ctx)) return Results.Json(new { message = "unauthorized" }, statusCode: 401);
                 var card = await Store.ReadExplorerCard(ctx);
                 if (card == null) return Results.Json(new { message = "invalid body" }, statusCode: 400);
                 var created = Store.AddExplorerCard(card);
@@ -519,7 +519,7 @@ namespace ConsanWebApp
 
             app.MapPut("/api/admin/explorer-cards/{id}", async (HttpContext ctx, string id) =>
             {
-                if (!AuthExtensions.IsAdminOrLegacy(ctx)) return Results.Json(new { message = "unauthorized" }, statusCode: 401);
+                if (!AuthExtensions.IsDashboardUser(ctx)) return Results.Json(new { message = "unauthorized" }, statusCode: 401);
                 var card = await Store.ReadExplorerCard(ctx);
                 if (card == null) return Results.Json(new { message = "invalid body" }, statusCode: 400);
                 var ok = Store.UpdateExplorerCard(id, card);
@@ -528,7 +528,7 @@ namespace ConsanWebApp
 
             app.MapDelete("/api/admin/explorer-cards/{id}", (HttpContext ctx, string id) =>
             {
-                if (!AuthExtensions.IsAdminOrLegacy(ctx)) return Results.Json(new { message = "unauthorized" }, statusCode: 401);
+                if (!AuthExtensions.IsDashboardUser(ctx)) return Results.Json(new { message = "unauthorized" }, statusCode: 401);
                 var ok = Store.DeleteExplorerCard(id);
                 return ok ? Results.Json(new { success = true }) : Results.Json(new { message = "not found" }, statusCode: 404);
             });
