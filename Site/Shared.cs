@@ -16,7 +16,7 @@ namespace ConsanWebApp
     public static partial class Pages
     {
         // Bump when files under wwwroot/me change so browsers fetch the new ones.
-        public const string AssetVersion = "2026-12-26.2";
+        public const string AssetVersion = "2026-12-26.3";
         public const int FoundedYear = 1945;
         // The site's languages, in the order visitors see them. Arabic is the default; Arabic, Kurdish (Sorani) and Persian read right to left.
         public static readonly string[] Langs = { "ar", "ku", "fa", "tr", "en" };
@@ -146,7 +146,7 @@ namespace ConsanWebApp
             sb.Append("<link rel=\"icon\" href=\"/me/icon.svg?v=").Append(AssetVersion).Append("\" type=\"image/svg+xml\" />\n");
             sb.Append("<link rel=\"preload\" href=\"/me/fonts/kufi-ar.woff2\" as=\"font\" type=\"font/woff2\" crossorigin />\n");
             sb.Append("<link rel=\"preload\" href=\"/me/fonts/sans-ar.woff2\" as=\"font\" type=\"font/woff2\" crossorigin />\n");
-            sb.Append("<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('me-theme');if(t==='light')d.setAttribute('data-theme','light');var l=localStorage.getItem('me-lang');if(l==='en'||l==='ku'||l==='fa'||l==='tr'){d.lang=l;d.dir=(l==='en'||l==='tr')?'ltr':'rtl';d.classList.add('me-pending');setTimeout(function(){d.classList.remove('me-pending')},1200);}}catch(e){}})();</script>\n");
+            sb.Append("<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('me-theme');if(t==='light')d.setAttribute('data-theme','light');var l=null;try{var q=new URLSearchParams(location.search).get('lang');if(q==='ar'||q==='en'||q==='ku'||q==='fa'||q==='tr'){l=q;localStorage.setItem('me-lang',q);}}catch(e){}if(!l)l=localStorage.getItem('me-lang');if(l==='en'||l==='ku'||l==='fa'||l==='tr'){d.lang=l;d.dir=(l==='en'||l==='tr')?'ltr':'rtl';d.classList.add('me-pending');setTimeout(function(){d.classList.remove('me-pending')},1200);}}catch(e){}})();</script>\n");
             sb.Append("<link rel=\"stylesheet\" href=\"/me/site.css?v=").Append(AssetVersion).Append("\" />\n");
             if (!string.IsNullOrWhiteSpace(css))
                 sb.Append("<style>").Append(css).Append("</style>\n");

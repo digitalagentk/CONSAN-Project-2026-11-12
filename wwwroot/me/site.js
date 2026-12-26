@@ -155,6 +155,10 @@
 
         try { if (sessionStorage.getItem('me-contact-closed')) window.toggleContact(false); } catch (e) { }
 
+        // A link can choose the language: /?lang=en opens the site in English.
+        var asked = null;
+        try { asked = new URLSearchParams(location.search).get('lang'); } catch (e) { }
+        if (asked && LANGS.indexOf(asked) !== -1) store('me-lang', asked);
         var saved = store('me-lang');
         var known = saved && LANGS.indexOf(saved) !== -1;
         if (known && saved !== 'ar') setLang(saved, false);
