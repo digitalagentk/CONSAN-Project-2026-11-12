@@ -115,6 +115,23 @@ namespace ConsanWebApp
                 if (UnstarAll(_explorerCards)) Persist(ExplorerCardsPath, _explorerCards);
                 if (UnstarAll(_guideContent)) Persist(GuideContentPath, _guideContent);
 
+                // Two locations added from the map form carry only their Arabic name, so the
+                // English page showed Arabic. Give them their English names.
+                var englishNames = new Dictionary<string, string>
+                {
+                    ["ورشة الفرات الاوسط"] = "Middle Euphrates Workshop",
+                    ["ورشة الفرات الأوسط"] = "Middle Euphrates Workshop",
+                    ["الورشة المركزية"] = "Central Workshop"
+                };
+                bool pins = false;
+                foreach (var pin in _mapPins)
+                {
+                    string ar = (pin.NameAr ?? "").Trim();
+                    if (englishNames.TryGetValue(ar, out var en) && (string.IsNullOrWhiteSpace(pin.NameEn) || pin.NameEn.Trim() == ar))
+                    { pin.NameEn = en; pins = true; }
+                }
+                if (pins) Persist(MapPinsPath, _mapPins);
+
                 var gallery = GalleryList();
                 if (UnstarAll(gallery)) Persist(GalleryPath, gallery);
             }

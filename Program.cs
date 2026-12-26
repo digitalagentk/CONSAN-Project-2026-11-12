@@ -2215,8 +2215,8 @@ namespace ConsanWebApp
 
                         <div id="guideTopicsContainer"></div>
 
-                        <!-- Machinery Specifications -->
-                        <div class="guide-block">
+                        <!-- Machinery Specifications (shown once the dashboard has equipment in it) -->
+                        <div class="guide-block" id="guideSpecsBlock" hidden>
                             <h2><span class="guide-icon">🔧</span> <span id="guideSpecsTitle">مواصفات المعدات والآلات</span></h2>
                             <div class="table-wrap">
                                 <table class="guide-specs-table">
@@ -2358,6 +2358,8 @@ namespace ConsanWebApp
                     var body = document.getElementById('guideEquipmentBody');
                     if (!body) return;
                     body.innerHTML = '';
+                    var specsBlock = document.getElementById('guideSpecsBlock');
+                    if (specsBlock) specsBlock.hidden = !(guideData.equipment || []).length;
                     (guideData.equipment || []).forEach(function(eq) {
                         var name = currentLang === 'en' ? (eq.nameEn || eq.nameAr) :
                                    currentLang === 'ku' ? (eq.nameKu || eq.nameAr) : currentLang === 'fa' ? (eq.nameFa || eq.nameAr || eq.nameEn) : currentLang === 'tr' ? (eq.nameTr || eq.nameEn || eq.nameAr) : (eq.nameAr || eq.nameEn);
@@ -2381,10 +2383,12 @@ namespace ConsanWebApp
                         guideDeptTitle:'أقسام الورشة', guideSpecsTitle:'مواصفات المعدات والآلات', guideSafetyTitle:'معايير السلامة المهنية', guideFlowTitle:'سير العمل والخدمات',
                         guideSpecsColMachine:'المعدة', guideSpecsColSpec:'المواصفات', guideSpecsColUse:'الاستخدام',
                         footerText:'', footerCopy:'',
-                        contactTitle:'أرقام التواصل', contactLabel1:'ابو مصطفى', contactLabel2:'ابو رضا', contactLabel3:'ابو علي', contactBadgeText:'تواصل معنا'
+                        contactTitle:'أرقام التواصل', contactLabel1:'ابو مصطفى', contactLabel2:'ابو رضا', contactLabel3:'ابو علي', contactBadgeText:'تواصل معنا',
+                        guideSafety1Title:'معدات الحماية الشخصية', guideSafety1Desc:'ارتداء النظارات الواقية والقفازات وأحذية السلامة أثناء العمل على المعدات.', guideSafety2Title:'طفايات الحريق', guideSafety2Desc:'توفير طفايات حريق في جميع الأقسام مع فحص دوري وصيانة منتظمة.', guideSafety3Title:'لافتات التحذير', guideSafety3Desc:'وضع لافتات تحذيرية واضحة في مناطق الخطر والمناطق الممنوعة.', guideSafety4Title:'خطة الطوارئ', guideSafety4Desc:'تدريب دوري على خطة الإخلاء والإسعافات الأولية لجميع العاملين.', guideFlow1Title:'استقبال الطلب', guideFlow1Desc:'يتم استقبال العميل وتسجيل بياناته ونوع الخدمة المطلوبة عبر النموذج الإلكتروني أو الحضور الشخصي.', guideFlow2Title:'الفحص والتشخيص', guideFlow2Desc:'يقوم الفريق الفني بفحص القطعة أو النظام باستخدام أحدث الأجهزة لتحديد المشكلة بدقة.', guideFlow3Title:'تقدير التكلفة', guideFlow3Desc:'يتم إعداد تقرير مفصل بالتكلفة والوقت المتوقع لإنجاز العمل وإرساله للعميل للموافقة.', guideFlow4Title:'تنفيذ العمل', guideFlow4Desc:'بعد الموافقة، يبدأ الفريق المختص في تنفيذ الإصلاح أو الصيانة باستخدام المعدات المناسبة.', guideFlow5Title:'اختبار الجودة', guideFlow5Desc:'يتم اختبار النتيجة النهائية والتأكد من مطابقتها للمواصفات المطلوبة قبل التسليم.', guideFlow6Title:'التسليم والمتابعة', guideFlow6Desc:'يتم تسليم العمل للعميل مع ضمان الجودة، ومتابعة ما بعد الخدمة لضمان رضاه التام.'
                     },
                     en: {
                         navHome:'Home', navAbout:'About', navServices:'Our Services', navIndustrial:'Industrial Services', navExplorer:'Explorer', navGuide:'Comprehensive Guide',
+                        guideSafety1Title:'Personal protective equipment', guideSafety1Desc:'Safety glasses, gloves and safety shoes are worn when working on the equipment.', guideSafety2Title:'Fire extinguishers', guideSafety2Desc:'Fire extinguishers in every department, with regular checks and maintenance.', guideSafety3Title:'Warning signs', guideSafety3Desc:'Clear warning signs in hazardous and restricted areas.', guideSafety4Title:'Emergency plan', guideSafety4Desc:'Regular training on the evacuation plan and first aid for all staff.', guideFlow1Title:'Receiving the request', guideFlow1Desc:'The customer is received and their details and the service they need are recorded, through the online form or in person.', guideFlow2Title:'Inspection and diagnosis', guideFlow2Desc:'The technical team inspects the part or system with up-to-date equipment to pinpoint the fault.', guideFlow3Title:'Cost estimate', guideFlow3Desc:'A detailed report of the cost and the expected time to finish the work is prepared and sent to the customer for approval.', guideFlow4Title:'Carrying out the work', guideFlow4Desc:'Once approved, the specialist team carries out the repair or maintenance with the right equipment.', guideFlow5Title:'Quality testing', guideFlow5Desc:'The final result is tested to make sure it meets the required specifications before handover.', guideFlow6Title:'Handover and follow-up', guideFlow6Desc:'The work is handed over to the customer with a quality guarantee, and followed up after the service to make sure they are fully satisfied.',
                         guideTag:'Comprehensive Guide', guideTitle:'The <span class="highlight">Comprehensive</span> Guide', guideSub:'A detailed guide covering workshop departments, equipment specifications, safety standards, and service workflows',
                         guideDeptTitle:'Workshop Departments', guideSpecsTitle:'Machinery & Equipment Specifications', guideSafetyTitle:'Occupational Safety Standards', guideFlowTitle:'Service Workflow',
                         guideSpecsColMachine:'Machine', guideSpecsColSpec:'Specifications', guideSpecsColUse:'Usage',
@@ -2443,6 +2447,14 @@ namespace ConsanWebApp
                     document.getElementById('contactLabel2').textContent = t.contactLabel2;
                     document.getElementById('contactLabel3').textContent = t.contactLabel3;
                     document.getElementById('contactBadgeText').textContent = t.contactBadgeText;
+                    // Safety and workflow items: the chosen language, or Arabic where it has none yet.
+                    ['Safety1', 'Safety2', 'Safety3', 'Safety4', 'Flow1', 'Flow2', 'Flow3', 'Flow4', 'Flow5', 'Flow6'].forEach(function(n) {
+                        ['Title', 'Desc'].forEach(function(part) {
+                            var key = 'guide' + n + part, node = document.getElementById(key);
+                            var v = t[key] || translations.ar[key];
+                            if (node && v) node.textContent = v;
+                        });
+                    });
                     renderGuideTopics();
                     renderGuideEquipment();
                 }
@@ -2893,7 +2905,7 @@ namespace ConsanWebApp
                         <div class="ind-map-grid">
                             <div class="ind-map-wrapper">
                                 <div id="map"></div>
-                                <button class="ind-map-add-btn" id="openModalBtn" onclick="openModal()">إضافة موقع جديد</button>
+                                <button class="ind-map-add-btn" id="openModalBtn" onclick="openModal()" hidden>إضافة موقع جديد</button>
                             </div>
                             <div class="ind-table-panel">
                                 <div class="ind-table-scroll">
@@ -3273,6 +3285,12 @@ namespace ConsanWebApp
                         if (mainMap && !locateAdded) { locateAdded = true; MEMaps.locateControl(mainMap, function() { return workshopMarker; }); }
                     }).catch(function() { mapPins = []; renderTable(mapPins); });
                 }
+
+                // The "add a location" button is for signed-in staff only.
+                fetch('/api/admin/check', { credentials: 'same-origin' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(d) {
+                    var b = document.getElementById('openModalBtn');
+                    if (b && d && d.authenticated) b.hidden = false;
+                }).catch(function() { });
 
                 // ---- Modal functions ----
                 window.openModal = function() {
