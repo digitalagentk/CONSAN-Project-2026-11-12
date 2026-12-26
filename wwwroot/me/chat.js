@@ -102,6 +102,11 @@
     }
 
     var state = read() || { sid: newSid(), msgs: [], open: false };
+    // A page always opens with the chat closed. Earlier versions saved "open" and reopened the
+    // chat on every page and after a refresh, which on a phone covered the whole site.
+    state.open = false;
+    var pushed = false;      // phones: a history entry for the open chat, so Back closes it
+    function phone() { return !!(window.matchMedia && window.matchMedia('(max-width: 600px)').matches); }
     var maxChars = 500, busy = false;
     var el = {};
 
@@ -197,7 +202,9 @@
     }
     function grow() { el.input.style.height = 'auto'; el.input.style.height = Math.min(el.input.scrollHeight, 120) + 'px'; }
 
-    function setOpen(open) {
+    function setOpen(open, fromBack) {
+        if (open && phone() && !pushed) { try { history.pushState({ meChat: 1 }, ''); pushed = true; } catch (e) { } }
+        if (!open && pushed) { pushed = false; if (!fromBack) { try { history.back(); } catch (e) { } } }
         state.open = open;
         save();
         hideTeaser();
@@ -326,9 +333,10 @@
         });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.open) { setOpen(false); el.btn.focus(); } });
         document.addEventListener('me:lang', paint);
+        window.addEventListener('popstate', function () { if (state.open) setOpen(false, true); else pushed = false; });
 
         paint();
-        if (state.open) setOpen(true);
+        save();
 
         // Greet the visitor: right after they pick a language, or shortly after the page opens.
         if (document.body.classList.contains('lang-gate-open')) document.addEventListener('me:lang-chosen', function () { setTimeout(showTeaser, 600); });

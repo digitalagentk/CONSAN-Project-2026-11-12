@@ -299,7 +299,6 @@ namespace ConsanWebApp
                     </div>
                     <div class="footer-bottom">
                         <span>© <span data-year-now>[[YEAR_NOW]]</span> <span data-i18n="footerCopy">[[footerCopy]]</span></span>
-                        <span class="mock-note" data-i18n="footerMock">[[footerMock]]</span>
                     </div>
                 </div>
             </footer>

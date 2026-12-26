@@ -128,8 +128,11 @@ html[dir="rtl"] .mc-send svg { transform: scaleX(-1); }
     .mc-launch { width: 54px; height: 54px; padding: 0; justify-content: center; border-radius: 50%; }
     .mc-launch-label { display: none; }
     .mc-teaser { width: calc(100vw - 28px); }
-    .me-chat.mc-open { inset: 0; }
-    .mc-panel { width: 100vw; height: 100svh; border: 0; border-radius: 0; border-top: 3px solid var(--accent); }
+    /* above the site's top bar and the cookie bar, so the close button is never covered */
+    .me-chat.mc-open { inset: 0; z-index: 1600; }
+    .mc-panel { width: 100vw; height: 100vh; height: 100dvh; border: 0; border-radius: 0; border-top: 3px solid var(--accent); }
+    .mc-head { padding-top: calc(12px + env(safe-area-inset-top)); }
+    .mc-head .mc-close { width: 44px; height: 44px; }
     body.mc-chat-open { overflow: hidden; }
     body.mc-chat-open .floating-contact { visibility: hidden; }
 }

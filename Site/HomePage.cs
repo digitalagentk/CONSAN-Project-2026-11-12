@@ -161,7 +161,6 @@ namespace ConsanWebApp
                             <div>
                                 <h2 data-i18n="reachTitle">[[reachTitle]]</h2>
                                 <p class="lead" data-i18n="reachBody">[[reachBody]]</p>
-                                <p class="reach-note" data-i18n="reachNote">[[reachNote]]</p>
                             </div>
                             <div id="iraqMap"></div>
                         </div>
@@ -196,7 +195,6 @@ namespace ConsanWebApp
                             </div>
                             <div class="map-frame">
                                 <div id="homeMap"></div>
-                                <span class="map-caption" data-i18n="visitMapNote">[[visitMapNote]]</span>
                             </div>
                         </div>
                     </div>
