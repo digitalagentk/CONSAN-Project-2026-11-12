@@ -14,7 +14,7 @@
 
     var T = {
         ar: {
-            name: 'أوريون', open: 'تحدّث مع أوريون', sub: 'المساعد الذكي لورشة الفرات الأوسط',
+            name: 'أوريون', open: 'اسأل مساعدنا الذكي', openShort: 'المساعد الذكي', sub: 'المساعد الذكي لورشة الفرات الأوسط',
             hello: 'أهلاً وسهلاً! أنا أوريون، المساعد الذكي لورشة الفرات الأوسط. كيف أقدر أساعدك اليوم؟ أستطيع أن أحجز لك زيارة للورشة، أو أوصلك بأهل الورشة بالهاتف أو الواتساب، أو أجيب عن أسئلتك.',
             teaser: 'أهلاً بك في ورشة الفرات الأوسط. أنا أوريون، مساعدك الذكي. كيف أقدر أساعدك؟',
             book: 'احجز زيارة', chat: 'اسأل أوريون', bookMsg: 'أريد حجز موعد لزيارة الورشة',
@@ -27,7 +27,7 @@
             chips: ['احجز زيارة للورشة', 'سيارتي فيها مشكلة', 'أين تقع الورشة؟', 'كم سعر التصليح؟']
         },
         ku: {
-            name: 'ئۆریۆن', open: 'لەگەڵ ئۆریۆن قسە بکە', sub: 'یاریدەدەری زیرەکی کارگەی فوراتی ناوەڕاست',
+            name: 'ئۆریۆن', open: 'پرسیار لە یاریدەدەری زیرەکمان بکە', openShort: 'یاریدەدەری زیرەک', sub: 'یاریدەدەری زیرەکی کارگەی فوراتی ناوەڕاست',
             hello: 'بەخێربێیت! من ئۆریۆنم، یاریدەدەری زیرەکی کارگەی فوراتی ناوەڕاست. ئەمڕۆ چۆن یارمەتیت بدەم؟ دەتوانم سەردانێکی کارگەت بۆ تۆمار بکەم، یان بە تەلەفۆن یان واتساپ بە کارگەوە بتبەستمەوە، یان وەڵامی پرسیارەکانت بدەمەوە.',
             teaser: 'بەخێربێیت بۆ کارگەی فوراتی ناوەڕاست. من ئۆریۆنم، یاریدەدەرە زیرەکەکەت. چۆن یارمەتیت بدەم؟',
             book: 'سەردان تۆمار بکە', chat: 'پرسیار لە ئۆریۆن بکە', bookMsg: 'دەمەوێت کاتێک بۆ سەردانی کارگە تۆمار بکەم',
@@ -40,7 +40,7 @@
             chips: ['سەردانێک تۆمار بکە', 'ئۆتۆمبێلەکەم کێشەی هەیە', 'کارگە لە کوێیە؟', 'نرخی چاککردنەوە چەندە؟']
         },
         fa: {
-            name: 'اوریون', open: 'گفتگو با اوریون', sub: 'دستیار هوشمند کارگاه فرات میانه',
+            name: 'اوریون', open: 'از دستیار هوشمند ما بپرسید', openShort: 'دستیار هوشمند', sub: 'دستیار هوشمند کارگاه فرات میانه',
             hello: 'خوش آمدید! من اوریون هستم، دستیار هوشمند کارگاه فرات میانه. امروز چطور می‌توانم کمکتان کنم؟ می‌توانم برایتان وقت مراجعه به کارگاه ثبت کنم، شما را تلفنی یا در واتس‌اپ به کارگاه وصل کنم، یا به پرسش‌هایتان پاسخ دهم.',
             teaser: 'به کارگاه فرات میانه خوش آمدید. من اوریون، دستیار هوشمند شما هستم. چطور کمکتان کنم؟',
             book: 'ثبت وقت مراجعه', chat: 'از اوریون بپرسید', bookMsg: 'می‌خواهم برای مراجعه به کارگاه وقت بگیرم',
@@ -53,7 +53,7 @@
             chips: ['ثبت وقت مراجعه', 'خودروی من مشکل دارد', 'کارگاه کجاست؟', 'هزینه تعمیر چقدر است؟']
         },
         tr: {
-            name: 'Orion', open: 'Orion ile konuşun', sub: 'Orta Fırat Atölyesi yapay zekâ asistanı',
+            name: 'Orion', open: 'Yapay zekâ asistanımıza sorun', openShort: 'YZ asistanı', sub: 'Orta Fırat Atölyesi yapay zekâ asistanı',
             hello: 'Hoş geldiniz! Ben Orion, Orta Fırat Atölyesi\'nin yapay zekâ asistanıyım. Bugün size nasıl yardımcı olabilirim? Atölye ziyareti için randevu talebinizi alabilir, sizi telefonla veya WhatsApp\'tan atölyeye bağlayabilir ya da sorularınızı yanıtlayabilirim.',
             teaser: 'Orta Fırat Atölyesi\'ne hoş geldiniz. Ben Orion, yapay zekâ asistanınız. Size nasıl yardımcı olabilirim?',
             book: 'Randevu al', chat: 'Orion\'a sorun', bookMsg: 'Atölyeye gelmek için randevu almak istiyorum',
@@ -66,7 +66,7 @@
             chips: ['Randevu almak istiyorum', 'Aracımda sorun var', 'Atölye nerede?', 'Onarım ne kadar tutar?']
         },
         en: {
-            name: 'Orion', open: 'Chat with Orion', sub: 'Middle Euphrates Workshop AI assistant',
+            name: 'Orion', open: 'Ask our AI assistant', openShort: 'AI assistant', sub: 'Middle Euphrates Workshop AI assistant',
             hello: "Welcome! I'm Orion, the AI assistant of Middle Euphrates Workshop. How can I help you today? I can book a visit to the workshop for you, connect you with the workshop by phone or WhatsApp, or answer your questions.",
             teaser: "Welcome to Middle Euphrates Workshop. I'm Orion, your AI assistant. How can I help?",
             book: 'Book a visit', chat: 'Ask Orion', bookMsg: "I'd like to book a visit to the workshop",
@@ -131,6 +131,8 @@
         renew: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
         phone: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>',
         wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.16 1.73 2.64 4.2 3.7 1.56.67 2.17.73 2.95.61.47-.07 1.45-.6 1.66-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg>',
+        // a speech bubble with "AI" in it, so the button reads as an AI chat at a glance
+        ai: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="mc-ai-bubble" d="M4.5 3.5h15a2.5 2.5 0 0 1 2.5 2.5v9.5a2.5 2.5 0 0 1-2.5 2.5H11l-5 4v-4H4.5A2.5 2.5 0 0 1 2 15.5V6a2.5 2.5 0 0 1 2.5-2.5z"/><text class="mc-ai-text" x="12" y="14.2" text-anchor="middle">AI</text></svg>',
         check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
     };
 
@@ -171,7 +173,9 @@
 
     function paint() {
         el.btnLabel.textContent = t('open');
-        el.btn.setAttribute('aria-label', t('open'));
+        el.btnShort.textContent = t('openShort');
+        el.btn.setAttribute('aria-label', t('open') + ' (' + t('name') + ')');
+        el.btn.title = t('open');
         el.title.textContent = t('name');
         el.sub.textContent = t('sub');
         el.input.placeholder = t('ph');
@@ -310,11 +314,11 @@
                 '</form>' +
                 '<p class="mc-foot"><span class="mc-note"></span><span class="mc-count" aria-live="polite"></span></p>' +
             '</div>' +
-            '<button type="button" class="mc-launch" aria-controls="mcPanel" aria-expanded="false"><span class="mc-avatar" aria-hidden="true">' + ICON.orion + '</span><span class="mc-launch-label"></span></button>';
+            '<button type="button" class="mc-launch" aria-controls="mcPanel" aria-expanded="false"><span class="mc-launch-icon" aria-hidden="true">' + ICON.ai + '</span><span class="mc-launch-label" aria-hidden="true"></span><span class="mc-launch-short" aria-hidden="true"></span></button>';
         document.body.appendChild(wrap);
 
         el = {
-            wrap: wrap, panel: wrap.querySelector('.mc-panel'), btn: wrap.querySelector('.mc-launch'), btnLabel: wrap.querySelector('.mc-launch-label'),
+            wrap: wrap, panel: wrap.querySelector('.mc-panel'), btn: wrap.querySelector('.mc-launch'), btnLabel: wrap.querySelector('.mc-launch-label'), btnShort: wrap.querySelector('.mc-launch-short'),
             title: wrap.querySelector('.mc-heading strong'), sub: wrap.querySelector('.mc-heading small'),
             log: wrap.querySelector('.mc-log'), chips: wrap.querySelector('.mc-chips'), form: wrap.querySelector('.mc-form'),
             input: wrap.querySelector('textarea'), send: wrap.querySelector('.mc-send'), close: wrap.querySelector('.mc-close'),

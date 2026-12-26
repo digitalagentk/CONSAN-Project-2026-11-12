@@ -16,7 +16,7 @@ namespace ConsanWebApp
     public static partial class Pages
     {
         // Bump when files under wwwroot/me change so browsers fetch the new ones.
-        public const string AssetVersion = "2026-12-26.1";
+        public const string AssetVersion = "2026-12-26.2";
         public const int FoundedYear = 1945;
         // The site's languages, in the order visitors see them. Arabic is the default; Arabic, Kurdish (Sorani) and Persian read right to left.
         public static readonly string[] Langs = { "ar", "ku", "fa", "tr", "en" };

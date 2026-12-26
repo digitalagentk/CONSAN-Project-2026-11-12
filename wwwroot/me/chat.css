@@ -14,7 +14,14 @@ body.consent-open .me-chat { inset-block-end: calc(var(--consent-h, 80px) + 14px
 }
 .mc-launch:hover { border-color: var(--accent); }
 .mc-launch:focus-visible, .mc-icon:focus-visible, .mc-send:focus-visible, .mc-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.mc-launch .mc-avatar { width: 40px; height: 40px; }
+.mc-launch-icon {
+    width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%;
+    background: linear-gradient(180deg, var(--brass-hi) 0%, var(--brass) 55%, #B08E58 100%);
+}
+.mc-launch-icon svg { width: 26px; height: 26px; }
+.mc-ai-bubble { fill: var(--on-brass); }
+.mc-ai-text { fill: var(--brass-hi); font: 800 8.4px/1 Arial, "Helvetica Neue", sans-serif; letter-spacing: 0.02em; }
+.mc-launch-short { display: none; }
 .me-chat.mc-open .mc-launch { display: none; }
 
 .mc-panel {
@@ -125,8 +132,10 @@ html[dir="rtl"] .mc-send svg { transform: scaleX(-1); }
 /* phones: the launcher becomes a round button; the panel fills the screen */
 @media (max-width: 600px) {
     .me-chat { inset-block-end: 14px; inset-inline-start: 14px; }
-    .mc-launch { width: 54px; height: 54px; padding: 0; justify-content: center; border-radius: 50%; }
+    /* phones: a short label ("AI assistant") beside the icon; very narrow screens keep the icon */
+    .mc-launch { min-height: 50px; padding-inline: 5px 14px; gap: 8px; font-size: 0.9rem; }
     .mc-launch-label { display: none; }
+    .mc-launch-short { display: inline; white-space: nowrap; }
     .mc-teaser { width: calc(100vw - 28px); }
     /* above the site's top bar and the cookie bar, so the close button is never covered */
     .me-chat.mc-open { inset: 0; z-index: 1600; }
@@ -135,6 +144,11 @@ html[dir="rtl"] .mc-send svg { transform: scaleX(-1); }
     .mc-head .mc-close { width: 44px; height: 44px; }
     body.mc-chat-open { overflow: hidden; }
     body.mc-chat-open .floating-contact { visibility: hidden; }
+}
+
+@media (max-width: 400px) {
+    .mc-launch { width: 52px; height: 52px; min-height: 0; padding: 0; justify-content: center; border-radius: 50%; }
+    .mc-launch-short { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
